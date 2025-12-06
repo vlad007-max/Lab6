@@ -1,0 +1,68 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body { 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: black;
+} /*Налаштування фону*/
+
+.pyramid {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    transform-style: preserve-3d;
+    animation: animate 8s linear infinite; /*Назва та тривалість анімації*/
+}
+
+@keyframes animate {
+    0%{
+        transform: rotateX(-30deg) rotateY(0deg);  /*Додання чотирьох рівностор. трикутників - сторони майбутньої піраміди. Нахил іх по ОУ*/
+    }
+    100%{
+        transform: rotateX(-30deg) rotateY(360deg);   /*Обертання рівностор. трикутників навколо основи*/
+    }
+}
+
+.pyramid div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+} /*Дозволяє граням обертатися у 3D відносно центру*/
+
+.pyramid div span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#151515, #00ec00);    /*Додання квадрату з градієнтом*/
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);    /*Перетворення квадрату з градієнтом в трикутник*/
+    transform: rotateY(calc(90deg * var(--i))) translateZ(150px) rotateX(30deg); /*Перетворення трикутника з градієнтом в форму рівностороннього трикутника */
+    transform-origin: bottom;
+}
+
+.pyramid .glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #00ec00;   /*Додання вертикального квадрата на вісь ОУ. З'єднання рівностор. трикутників в піраміду*/  
+    transform: rotateX(90deg) translateZ(-250px); /*Обертання квадрата на 90 по осі ОХ. Опускання по ОУ під піраміду. Основа піраміди*/ 
+    filter: blur(20px); /*Розмиття сторін квадрата основи піраміди*/
+    box-shadow: 0 0 120px rgba(0, 255, 0, 0.2),
+    0 0 200px rgba(0, 255, 0, 0.4),
+    0 0 300px rgba(0, 255, 0, 0.6),
+    0 0 400px rgba(0, 255, 0, 0.8),
+    0 0 500px rgba(0, 255, 0, 1)   /*Додання підсвітки основи*/
+}  
+
